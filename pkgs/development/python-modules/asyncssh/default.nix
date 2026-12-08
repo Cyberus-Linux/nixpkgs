@@ -64,6 +64,7 @@ buildPythonPackage rec {
     # However that broke the test on NixOS, failing with
     # "Operation not permitted"
     ./fix-sftp-chmod-test-nixos.patch
+    ./0001-Accept-OpenSSL-4-s-Blowfish-OID-in-encrypted-PKCS-8-.patch
   ];
 
   disabledTestPaths = [
