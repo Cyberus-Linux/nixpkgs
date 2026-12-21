@@ -249,4 +249,5 @@ let
       removeInternallyDisallowedAttrPaths fixedPoint;
 
 in
-checked pkgs
+# Cyberus Linux: hide unsupported attributes, see cyberus-linux/pkgs/overlay.nix.
+checked (if config.allowAliases then pkgs else (pkgs.cyberus-linux.removeUnsupported or lib.id) pkgs)

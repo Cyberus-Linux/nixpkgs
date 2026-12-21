@@ -44,6 +44,7 @@ in
         # New vendor kernels should go to nixos-hardware instead.
         # e.g. https://github.com/NixOS/nixos-hardware/tree/master/microsoft/surface/kernel
 
+        # CIP SLTS Projected EOL: 2033-08
         linux_6_1 = callPackage ../os-specific/linux/kernel/mainline.nix {
           branch = "6.1";
           kernelPatches = [
@@ -52,6 +53,7 @@ in
           ];
         };
 
+        # LTS EOL: 2027-12
         linux_6_6 = callPackage ../os-specific/linux/kernel/mainline.nix {
           branch = "6.6";
           kernelPatches = [
@@ -60,6 +62,7 @@ in
           ];
         };
 
+        # CIP SLTS Projected EOL: 2035-06
         linux_6_12 = callPackage ../os-specific/linux/kernel/mainline.nix {
           branch = "6.12";
           kernelPatches = [
@@ -68,6 +71,7 @@ in
           ];
         };
 
+        # LTS EOL: 2028-12
         linux_6_18 = callPackage ../os-specific/linux/kernel/mainline.nix {
           branch = "6.18";
           kernelPatches = [

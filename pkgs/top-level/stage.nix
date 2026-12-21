@@ -338,6 +338,19 @@ let
         }
       ) config.attrPathsDisallowedForInternalUse) prev;
 
+  cyberusLinuxOverlay =
+    let
+      path = ../../cyberus-linux/pkgs/overlay.nix;
+    in
+    # Some evaluations (e.g. `ci/eval`) only copy selected folders of Nixpkgs and don't
+    # include `cyberus-linux/`. Fall back to an empty overlay there.
+    if builtins.pathExists path then
+      import path
+    else
+      builtins.trace
+        "Cyberus Linux overlay unavailable. This is fine when running Nixpkgs internal tests."
+        (_: _: { });
+
   # The complete chain of package set builders, applied from top to bottom.
   # stdenvOverlays must be last as it brings package forward from the
   # previous bootstrapping phases which have already been overlaid.
@@ -352,6 +365,7 @@ let
       otherPackageSets
       aliases
       variants
+      cyberusLinuxOverlay
       configOverrides
       internallyDisallowedAttrPathsOverlay
     ]
