@@ -6,34 +6,24 @@
 # Keep usage to a minimum. When feasible, prefer updating the actual packages with
 # Nixpkgs backports.
 #
-# For now, this mainly makes `cyberus-linux/pkgs/unsupported.nix` work.
+# For now, this mainly makes `cyberus-linux/pkgs/unsupported.nix` work:
+#
+# - Inside Nixpkgs, unsupported attributes throw. Dependents keep evaluating and
+#   only fail when they actually use one.
+# - With `allowAliases = false`, `pkgs/top-level/default.nix` calls
+#   `cyberus-linux.removeUnsupported` to drop them from the public package set, as
+#   upstream does for removed packages. Tools that walk the package set without
+#   catching errors (e.g. `packages-info.nix` in the tarball job) need this.
 #
 final: prev:
 let
   inherit (prev) lib;
 
-  unsupported = import ./unsupported.nix;
-
-  # Turn the nested attribute set of messages into a flat list of { path; message; }.
-  collectPaths =
-    prefix: attrs:
-    lib.concatLists (
-      lib.mapAttrsToList (
-        name: value:
-        let
-          path = prefix ++ [ name ];
-        in
-        if lib.isAttrs value then
-          collectPaths path value
-        else
-          [
-            {
-              inherit path;
-              message = value;
-            }
-          ]
-      ) attrs
-    );
+  # List of { path; message; }.
+  unsupported = lib.mapAttrsToList (name: message: {
+    path = lib.splitString "." name;
+    inherit message;
+  }) (import ./unsupported.nix);
 
   mkThrow =
     { path, message }:
@@ -48,13 +38,21 @@ let
   updated = lib.updateManyAttrsByPath (map (entry: {
     inherit (entry) path;
     update = _: mkThrow entry;
-  }) (collectPaths [ ] unsupported)) prev;
+  }) unsupported) prev;
 in
 # Only return the top-level attributes we touched.
-lib.getAttrs (lib.attrNames unsupported) updated
+lib.getAttrs (lib.unique (map (entry: lib.head entry.path) unsupported)) updated
 // {
-  # Canary value for quick checks.
   cyberus-linux = {
+    # Canary value for quick checks.
     version = lib.trivial.release;
+
+    # Remove each unsupported attribute from its parent set.
+    removeUnsupported = lib.updateManyAttrsByPath (
+      map (entry: {
+        path = lib.init entry.path;
+        update = parent: removeAttrs parent [ (lib.last entry.path) ];
+      }) unsupported
+    );
   };
 }
