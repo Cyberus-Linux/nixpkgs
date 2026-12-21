@@ -40,6 +40,10 @@ mkMesonExecutable (finalAttrs: {
   excludedTestPatterns =
     lib.optionals (lib.versions.majorMinor version == "2.34") [
       "fchmodatTryNoFollow.fallbackWithoutProc"
+      # Long symlink targets fail with ENAMETOOLONG on overlayfs.
+      # Fixed in upstream Nix (f535e4a669294275a045278b5262fb34573b4712),
+      # which is not in 2.34-maintenance.
+      "readLinkAt.works"
     ]
     ++ lib.optionals (lib.versionAtLeast version "2.36pre") [
       "Root*"
