@@ -21,12 +21,12 @@
     },
     "6.18": {
         "version": "6.18.71",
-        "hash": "sha256:0dk5i5j3chyqa9zng2vnrbzpdk2pw59ircm5jyafgib2gha8276i",
+        "hash": "sha256-0RyBFHxixeeUl6WyHFPhV8x2/8p2i2d/UthDNmSJZTY=",
         "lts": true
     },
     "7.3": {
         "version": "7.3.11",
-        "hash": "sha256:0pn6rzv3zjjn0fy9n7lw9n3z7mrsddk5qkhk7ql73fgk80nv44w1",
+        "hash": "sha256-gROyLUDzuXEoPhNOXGZrOtfzh02cHpu8A1bKP/bPxl4=",
         "lts": false
     }
 }
