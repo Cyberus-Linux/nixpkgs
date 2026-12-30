@@ -2991,10 +2991,10 @@
             },
             "src/electron": {
                 "args": {
-                    "hash": "sha256-czoktXqyfSFzxnTUc2MzjHWd8ABUzkDZpmJm3GhzBLk=",
+                    "hash": "sha256-4UrNYX2XOxBoDZm8nSg0xjpviCsbl5FPOl5Yh9qiy7U=",
                     "owner": "electron",
                     "repo": "electron",
-                    "tag": "v45.8.2"
+                    "tag": "v45.8.3"
                 },
                 "fetcher": "fetchFromGitHub"
             },
@@ -4458,6 +4458,6 @@
         },
         "modules": "150",
         "node": "24.24.0",
-        "version": "45.8.2"
+        "version": "45.8.3"
     }
 }
